@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniel Skorski — PCB & LTspice Portfolio</title>
+  <meta name="description" content="Portfolio of Daniel Skorski — PCB design (Altium, KiCad) and LTspice modeling & simulation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#121212;--text:#E0E0E0;--muted:#B9B9B9;--card:#1E1E1E;--accent:#00BFFF;--border:#2A2A2A;--ok:#1db954;--radius-xl:20px;--radius-lg:14px;--radius-md:10px;--shadow:0 10px 24px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+    .bg-fixed{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 800px at 80% -10%,rgba(0,191,255,.08),transparent 60%),var(--bg);will-change:transform}
+    .container{width:min(1100px,92%);margin-inline:auto}header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px);background:linear-gradient(to bottom,rgba(18,18,18,.85),rgba(18,18,18,.6));border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.3px}
+    .avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;object-position:center;border:1px solid var(--border);box-shadow:inset 0 0 0 2px rgba(255,255,255,.02);display:block}
+    nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:10px;transition:.2s ease;border:1px solid transparent}nav a:hover{color:white;border-color:var(--border);background:#181818}
+    .hero{padding:64px 0 40px}.hero-grid{display:grid;gap:28px;grid-template-columns:1.1fr .9fr}@media(max-width:960px){.hero-grid{grid-template-columns:1fr}}
+    .hero-card{background:linear-gradient(180deg,rgba(0,191,255,.06),transparent 30%),var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);letter-spacing:.25px}.dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+    h1{margin:10px 0 12px;font-size:clamp(1.6rem,3vw + 1rem,2.4rem);line-height:1.2}.subtitle{color:var(--muted)}
+    .hero-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:#0E2026;color:#DFF6FF;border:1px solid rgba(0,191,255,.35);padding:12px 16px;border-radius:14px;font-weight:700;letter-spacing:.2px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .08s ease,box-shadow .2s ease,background .2s ease;box-shadow:0 6px 16px rgba(0,191,255,.15);cursor:pointer}
+    .btn:hover{transform:translateY(-1px);background:#102A33}.btn.secondary{background:#1a1a1a;color:var(--text);border:1px solid var(--border);box-shadow:none}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.badge{font-size:.78rem;color:#D7F4FF;background:rgba(0,191,255,.12);border:1px solid rgba(0,191,255,.35);padding:8px 10px;border-radius:999px}.badge.gray{color:var(--muted);background:#171717;border-color:var(--border)}
+    section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{margin:0;font-size:1.4rem}.section-head p{margin:0;color:var(--muted);font-size:.95rem}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#161616;color:var(--text);padding:8px 12px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s ease}.chip.active,.chip:hover{border-color:rgba(0,191,255,.45);background:#0E2026}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-12{grid-column:span 12}@media(max-width:1000px){.col-6,.col-4{grid-column:span 6}}@media(max-width:640px){.col-6,.col-4{grid-column:span 12}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-height:100%;transition:transform .08s ease,border-color .2s ease,box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);border-color:rgba(0,191,255,.35);box-shadow:0 12px 26px rgba(0,191,255,.08),var(--shadow)}
+    .thumb{aspect-ratio:16/9;background:linear-gradient(180deg,rgba(0,191,255,.18),transparent),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),#0f0f0f;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}.card-body{padding:16px 16px 14px;display:flex;gap:12px;flex-direction:column}.card h3{margin:0;font-size:1.03rem}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:.72rem;color:var(--muted);background:#171717;border:1px solid var(--border);padding:6px 8px;border-radius:999px}
+    .card-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}.link{color:var(--accent);text-decoration:none;font-weight:700}.small{color:var(--muted);font-size:.85rem}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.about{grid-template-columns:1fr}}
+    .about .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+    .kv{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px}.kv .k{color:var(--muted)}.kv .v{font-weight:700}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#161616;color:var(--text);font-family:inherit;font-size:.95rem}textarea{resize:vertical}
+    label{display:block;margin-bottom:6px;font-weight:600;font-size:.9rem}
+    #formStatus{display:none;padding:12px;border-radius:10px;font-weight:600;font-size:.9rem;margin-top:8px}
+    footer{padding:36px 0 60px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:18px}
+    dialog{border:none;padding:0;border-radius:18px;width:min(900px,92%);background:var(--card);color:var(--text);box-shadow:0 40px 80px rgba(0,0,0,.6);border:1px solid var(--border)}dialog::backdrop{background:rgba(0,0,0,.6)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--border)}.modal-body{padding:16px;display:grid;gap:16px;grid-template-columns:1.2fr .8fr}@media(max-width:860px){.modal-body{grid-template-columns:1fr}}
+    .gallery{display:grid;gap:10px;grid-template-columns:1fr 1fr}.gallery img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border)}
+    .close{background:#161616;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+    .list-clean{list-style:none;padding:0;margin:0}.link-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#161616;text-decoration:none;color:var(--text)}
+    .link-row:hover{border-color:rgba(0,191,255,.45);background:#0E2026}.icon{width:18px;height:18px;flex:0 0 18px}
+  </style>
+</head>
+<body>
+  <div class="bg-fixed" aria-hidden="true"></div>
+  
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img class="avatar" src="images/profile.jpg" alt="Profile photo of Daniel Skorski" width="36" height="36" loading="lazy" decoding="async"/>
+        <span>Daniel&nbsp;Skorski</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <div class="eyebrow"><span class="dot"></span> PCB Design • LTspice Simulation</div>
+        <h1>Reliable Electronics Engineer crafting <span style="color:var(--accent)">robust PCBs</span> and <span style="color:var(--accent)">accurate simulations</span>.</h1>
+        <p class="subtitle">I'm an electronics engineer with 8+ years in analog and 4+ years in digital design. I build dependable power supplies, audio circuits, and detailed LTspice models. I deliver schematics, layouts, BOMs, and manufacturing-ready Gerbers.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">View Work</a>
+          <a class="btn secondary" href="#contact">Get a Quote</a>
+        </div>
+        <div class="meta">
+          <span class="badge">Altium Designer</span>
+          <span class="badge">KiCad</span>
+          <span class="badge">LTspice</span>
+          <span class="badge gray">Power • Audio • MCU</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2 style="margin:0 0 8px;font-size:1.1rem">Quick Facts</h2>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>8+ years in analog electronics</li>
+          <li>4+ years in digital design</li>
+          <li>Focused on power, audio, and control</li>
+          <li>Manufacturing-oriented documentation</li>
+        </ul>
+        <div class="kv">
+          <span class="k">Location:</span><span class="v">Poland (EU)</span>
+          <span class="k">Availability:</span><span class="v">Freelance</span>
+          <span class="k">Response time:</span><span class="v">Usually &lt; 24h</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Selected Projects</h2>
+          <p>Sorted into two categories: PCB Design and LTspice Simulation.</p>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="pcb">PCB Design</button>
+          <button class="chip" data-filter="ltspice">LTspice Simulation</button>
+        </div>
+      </div>
+      <div class="grid" id="projectGrid">
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/WM100/main.jpg" alt="WM100 main board"></div>
+          <div class="card-body">
+            <h3>WM100 — Class AB 100W Power Amplifier</h3>
+            <p class="small">High-fidelity Class AB amplifier delivering 100W of clean audio power with built-in protection.</p>
+            <div class="tags"><span class="tag">Altium</span><span class="tag">Audio</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="WM100">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/ZI800/main.jpg" alt="ZI800 main board"></div>
+          <div class="card-body">
+            <h3>ZI800 — 800W Switched-Mode Power Supply</h3>
+            <p class="small">Reliable 800W SMPS designed for cost-effective audio power delivery.</p>
+            <div class="tags"><span class="tag">KiCad</span><span class="tag">Power</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="ZI800">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/FM25060/main.jpg" alt="FM25060 main board"></div>
+          <div class="card-body">
+            <h3>FM25060 — Inverter for Hasler Motors</h3>
+            <p class="small">Compact inverter for Hasler RT9 speedometer motors with easy Arduino support.</p>
+            <div class="tags"><span class="tag">Power</span><span class="tag">Control</span><span class="tag">Altium</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="RT9">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/WZAB1/main.jpg" alt="WZAB1 main board"></div>
+          <div class="card-body">
+            <h3>WZAB1 — Amplifier Protection Circuit</h3>
+            <p class="small">A robust protection circuit for audio power amplifiers, providing power metering, delayed speaker activation, and swift shutdown to prevent speaker damage from power "thumps."</p>
+            <div class="tags"><span class="tag">Audio</span><span class="tag">Protection</span><span class="tag">KiCad</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="WZAB1">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/RB1/main.jpg" alt="RB1 main board"></div>
+          <div class="card-body">
+            <h3>RB1 — Tone Control / Preamplifier</h3>
+            <p class="small">Low-noise preamplifier with bass, treble, and balance tone shaping.</p>
+            <div class="tags"><span class="tag">Audio</span><span class="tag">Analog</span><span class="tag">KiCad</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="RB1">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/MCU001/main.jpg" alt="MCU001 main board"></div>
+          <div class="card-body">
+            <h3>MCU001 — STM32 Microcontroller Board</h3>
+            <p class="small">A prototype STM32-based microcontroller board designed for embedded control applications with modular inputs and expandable features.</p>
+            <div class="tags"><span class="tag">Digital</span><span class="tag">STM32</span><span class="tag">KiCad</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="MCU001">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="pcb">
+          <div class="thumb"><img src="images/WLS01/main.jpg" alt="WLS01 main board"></div>
+          <div class="card-body">
+            <h3>WLS01 — Class AB Headphone Amplifier</h3>
+            <p class="small">Compact Class AB headphone amplifier board designed for clean and dynamic sound.</p>
+            <div class="tags"><span class="tag">Audio</span><span class="tag">Analog</span><span class="tag">KiCad</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="WLS01">Details</a>
+              <span class="small">PCB Design</span>
+            </div>
+          </div>
+        </article>
+        <article class="card col-6" data-tags="ltspice">
+          <div class="thumb"><img src="images/WMD200/main.jpg" alt="WMD200 LTspice model"></div>
+          <div class="card-body">
+            <h3>WMD200 — Class D 200W (Modeling &amp; LTspice)</h3>
+            <p class="small">Switching amplifier modeling with sigma-delta modulation, PFFB loop, and advanced protection.</p>
+            <div class="tags"><span class="tag">LTspice</span><span class="tag">Class D</span><span class="tag">Control</span></div>
+            <div class="card-footer">
+              <a class="link" href="#" data-open-modal="WMD200">Details</a>
+              <span class="small">LTspice Simulation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about">
+      <div class="panel">
+        <h2 style="margin-top:0">About</h2>
+        <p>I am an electronics engineer with over 8 years of experience in analog electronics and 4 years in digital design. For the past 4 years, I have specialized in PCB design using KiCad and Altium Designer, working on real-world products that demand both reliability and efficiency.</p>
+        <p>My main focus areas are power supply circuits, audio electronics, and LTspice modeling &amp; simulation. I provide professional PCB schematics, layouts, BOM preparation, and Gerber files ready for manufacturing. I value clear communication, attention to detail, and dependable delivery.</p>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Capabilities</h2>
+        <ul style="margin:0;padding-left:18px">
+          <li>PCB design (Altium Designer, KiCad)</li>
+          <li>Analog &amp; digital circuit design</li>
+          <li>LTspice modeling, stability &amp; performance sims</li>
+          <li>BOM, DFM/DFT, and Gerbers for manufacturing</li>
+          <li>Audio, power, motor control, embedded MCU boards</li>
+        </ul>
+        <div class="kv">
+          <span class="k">Languages:</span><span class="v">EN / PL</span>
+          <span class="k">Tooling:</span><span class="v">Altium, KiCad, LTspice</span>
+          <span class="k">Delivery:</span><span class="v">Schematic, PCB, BOM, Gerbers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Contact</h2>
+          <p>Get in touch for quotes, inquiries, or collaboration opportunities.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="col-6">
+          <div class="card" style="padding:20px">
+            <h3 style="margin:0 0 16px">Get a Quote</h3>
+            <form id="contactForm" style="display:flex;flex-direction:column;gap:14px">
+              <div>
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com"/>
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required rows="6" placeholder="Describe your project requirements..."></textarea>
+              </div>
+              <button type="submit" class="btn" style="align-self:flex-start">Send Message</button>
+              <div id="formStatus"></div>
+            </form>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card" style="padding:20px">
+            <h3 style="margin:0 0 12px">Direct Email</h3>
+            <p class="small"><a class="link" href="mailto:skorski.6a.20.2012@wp.pl">skorski.6a.20.2012@wp.pl</a></p>
+            <h3 style="margin:18px 0 12px">Social Profiles</h3>
+            <ul class="list-clean" style="display:grid;gap:10px">
+              <li><a class="link-row" href="https://www.facebook.com/skorakora2/" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 2 6.48 2 12.06c0 5.01 3.66 9.16 8.44 9.94v-7.03H7.9v-2.91h2.54V9.41c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.87h2.76l-.44 2.91h-2.32V22c4.78-.78 8.44-4.93 8.44-9.94Z"/></svg><span>Facebook</span></a></li>
+              <li><a class="link-row" href="https://www.fiverr.com/skorakora/" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.46 2 11.98 2 17.5 6.48 22 12 22s10-4.5 10-10.02C22 6.46 17.52 2 12 2Zm4.86 13.57h-2.08v1.53H12.9v-1.53H9.8a.73.73 0 0 1-.73-.73v-2.2h3.83V11h-3.1V9.47h3.1V8.6c0-.4.33-.73.73-.73h1.88c.4 0 .73.33.73.73v.86h2.08V11h-2.08v1.64h2.08v2.2Z"/></svg><span>Fiverr</span></a></li>
+              <li><a class="link-row" href="https://www.linkedin.com/in/daniel-skorski-sol/" target="_blank"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.2c0-1.24-.03-2.84-1.73-2.84-1.73 0-1.99 1.35-1.99 2.74v5.3H9.61V9.75h3.41v1.46h.05c.47-.88 1.63-1.8 3.36-1.8 3.59 0 4.25 2.36 4.25 5.43v5.61ZM5.34 8.29a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9.75h3.56v10.7Z"/></svg><span>LinkedIn</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Daniel Skorski</div>
+      <div>Built with ❤️ for reliability and clarity.</div>
+    </div>
+  </footer>
+
+  <dialog id="modal">
+    <div class="modal-head">
+      <strong id="modalTitle">Project</strong>
+      <button class="close" data-close-modal>Close</button>
+    </div>
+    <div class="modal-body">
+      <div id="galleryWrap"><div class="gallery" id="modalGallery"></div></div>
+      <div>
+        <h4 style="margin:0 0 8px">Overview</h4>
+        <p id="modalDesc" class="small" style="margin-top:0">Description</p>
+        <h4 style="margin:14px 0 8px">Highlights</h4>
+        <ul id="modalBullets" style="margin:0;padding-left:18px" class="small"></ul>
+      </div>
+    </div>
+  </dialog>
+
+<script>
+  // Smooth anchor navigation
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length > 1) {
+      e.preventDefault();
+      document.querySelector(id)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Project data for modal
+const PROJECTS = {
+  WM100: {
+    title: "WM100 — Class AB 100W Power Amplifier",
+    desc: "The WM100 is a 100W Class AB audio power amplifier designed for hi-fi sound reproduction. Its layout prioritizes sonic clarity while ensuring reliable operation under demanding conditions. Integrated short-circuit and overload protections safeguard both the amplifier and connected speakers.",
+    bullets: [
+      "Class AB topology optimized for high-quality audio",
+      "100W continuous output power",
+      "Short-circuit and overload protection",
+      "Thermally robust PCB layout",
+      "Designed for hi-fi sound systems"
+    ],
+    images: [
+      {src: "images/WM100/pcb.jpg", alt: "WM100 PCB view"},
+      {src: "images/WM100/schematic.jpg", alt: "WM100 schematic"}
+    ]
+  },
+  ZI800: {
+    title: "ZI800 — 800W Switched-Mode Power Supply",
+    desc: "The ZI800 is an unstabilized 800W switched-mode power supply optimized for audio applications. Its design prioritizes simplicity and low cost, reducing potential points of failure while maintaining dependable operation. The board includes essential protections against overload and short circuits.",
+    bullets: [
+      "800W output power for audio systems",
+      "Unstabilized, cost-optimized design",
+      "Short-circuit and overload protection",
+      "Simplified topology for reliability",
+      "Designed for hi-fi sound systems"
+    ],
+    images: [
+      {src: "images/ZI800/pcb.jpg", alt: "ZI800 PCB view"},
+      {src: "images/ZI800/schematic.jpg", alt: "ZI800 schematic"}
+    ]
+  },
+  RT9: {
+    title: "FM25060 — Inverter for Hasler Motors",
+    desc: "The FM25060 is an inverter designed specifically for Hasler RT9 speedometer motors, often used in railway simulators and enthusiast control panels. With its simple Arduino library and I²C communication, it allows hobbyists and railway fans to bring authentic instrumentation to their projects with minimal effort.",
+    bullets: [
+      "Dedicated for Hasler RT9 railway speedometer motors",
+      "Ready-to-use Arduino library for quick integration",
+      "I²C communication for straightforward control",
+      "Compact design, easy to embed in simulator panels",
+      "Perfect for hobbyists and railway enthusiasts"
+    ],
+    images: [
+      {src: "images/FM25060/pcb.jpg", alt: "FM25060 PCB view"},
+      {src: "images/FM25060/schematic.jpg", alt: "FM25060 schematic"}
+    ]
+  },
+  WZAB1: {
+    title: "WZAB1 — Amplifier Protection Circuit",
+    desc: "The WZAB1 protection board is designed to safeguard audio power amplifiers and speakers from damaging turn-on and turn-off transients. It integrates a power meter, a soft-start delay for engaging speakers, and a rapid shutdown mechanism to immediately disconnect outputs in case of fault. Ideal for high-fidelity and pro audio systems where speaker safety and signal integrity are critical.",
+    bullets: [
+      "Real-time power metering for monitoring amplifier load and performance.",
+      "Delayed speaker connection (\"soft-start\") to eliminate audible thumps at switch-on.",
+      "Fast speaker disconnection to protect from power surges or amplifier faults.",
+      "Compact PCB design, ready for integration with existing amplifier units.",
+      "Reliable protection that enhances both longevity and audio quality."
+    ],
+    images: [
+      {src: "images/WZAB1/pcb.jpg", alt: "WZAB1 PCB view"},
+      {src: "images/WZAB1/schematic.jpg", alt: "WZAB1 schematic"}
+    ]
+  },
+  RB1: {
+    title: "RB1 — Tone Control / Preamplifier",
+    desc: "RB1 is an analog front-end combining tone control and a light preamplification stage. It allows precise adjustment of bass, treble, and balance while boosting the signal to match power amplifier input levels. Careful PCB layout ensures clean routing of ground and signal paths for minimal noise.",
+    bullets: [
+      "Bass, treble, and balance tone control.",
+      "Integrated preamplifier with signal gain.",
+      "Low-noise analog design.",
+      "Optimized PCB layout for audio clarity.",
+      "Compact and reliable implementation."
+    ],
+    images: [
+      {src: "images/RB1/pcb.jpg", alt: "RB1 PCB view"},
+      {src: "images/RB1/schematic.jpg", alt: "RB1 schematic"}
+    ]
+  },
+  MCU001: {
+    title: "MCU001 — STM32 Microcontroller Board",
+    desc: "The MCU001 is a custom prototype MCU board based on an STM32 microcontroller, built to facilitate rapid development of embedded systems and control logic. It features standard GPIOs, ADC inputs, and UART/SPI/I2C buses for interfacing with external sensors and peripherals. The design emphasizes flexibility, clean layout, and ease of integrating firmware in both hobby and semi-professional projects.",
+    bullets: [
+      "Utilizes a STM32 microcontroller for high performance and low power consumption.",
+      "Multiple communication interfaces: UART, SPI, I2C for connectivity.",
+      "Designed PCB layout for minimal signal interference and clean routing.",
+      "Prototype ready: includes pin headers/BOM for quick start and firmware testing."
+    ],
+    images: [
+      {src: "images/MCU001/schematic.jpg", alt: "MCU001 schematic"}
+    ]
+  },
+  WLS01: {
+    title: "WLS01 — Class AB Headphone Amplifier",
+    desc: "The WLS01 is a headphone amplifier module built in a classic Class AB topology, using complementary BD139 and BD140 transistors. It features adjustable bias current with thermal compensation, ensuring stable operation and reliable performance. This design provides high-quality audio reproduction with balanced efficiency and low distortion.",
+    bullets: [
+      "Class AB amplifier stage with BD139/BD140 transistors.",
+      "Adjustable bias current with thermal tracking.",
+      "Low distortion and clean audio output.",
+      "Compact PCB layout for headphone applications.",
+      "Reliable design for long-term stable operation."
+    ],
+    images: []
+  },
+  WMD200: {
+    title: "WMD200 — Class D 200W (LTspice)",
+    desc: "WMD200 is a Class D 200W power amplifier developed entirely in LTspice. The project explored sigma-delta modulation, post-filter feedback (PFFB) loop stability, and integrated fault protection. The simulations focused on efficiency, distortion, and safe operating margins.",
+    bullets: [
+      "Sigma-delta modulation modeling.",
+      "Post-filter feedback (PFFB) loop analysis.",
+      "Short-circuit & overload protection.",
+      "Efficiency and distortion optimization.",
+      "Full LTspice behavioral simulation."
+    ],
+    images: []
+  }
+};
+
+// Filtering
+const grid = document.getElementById('projectGrid');
+const chips = document.querySelectorAll('.chip');
+
+function applyFilter(key) {
+  grid.querySelectorAll('.card').forEach(card => {
+    const tag = card.getAttribute('data-tags');
+    const show = key === 'all' || tag === key;
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => {
+      c.classList.remove('active');
+      c.setAttribute('aria-selected', 'false');
+    });
+    chip.classList.add('active');
+    chip.setAttribute('aria-selected', 'true');
+    applyFilter(chip.dataset.filter);
+  });
+});
+
+// Modal
+const modal = document.getElementById('modal');
+const titleEl = document.getElementById('modalTitle');
+const descEl = document.getElementById('modalDesc');
+const bulletsEl = document.getElementById('modalBullets');
+const galleryEl = document.getElementById('modalGallery');
+const galleryWrap = document.getElementById('galleryWrap');
+
+function renderGallery(images) {
+  galleryEl.innerHTML = '';
+  const hasImages = Array.isArray(images) && images.length > 0;
+  galleryWrap.style.display = hasImages ? '' : 'none';
+  if (!hasImages) return;
+  images.forEach(({src, alt}) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || 'Project image';
+    galleryEl.appendChild(img);
+  });
+}
+
+document.querySelectorAll('[data-open-modal]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const key = link.dataset.openModal;
+    const data = PROJECTS[key];
+    if (!data) return;
+    titleEl.textContent = data.title;
+    descEl.textContent = data.desc;
+    bulletsEl.innerHTML = '';
+    data.bullets.forEach(b => {
+      const li = document.createElement('li');
+      li.textContent = b;
+      bulletsEl.appendChild(li);
+    });
+    renderGallery(data.images);
+    modal.showModal();
+  });
+});
+
+document.querySelector('[data-close-modal]').addEventListener('click', () => modal.close());
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.close();
+});
+
+// Contact Form Handling
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+  
+  // Disable submit button during processing
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+  
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: email,
+        message: message
+      })
+    });
+    
+    if (response.ok) {
+      // Success
+      formStatus.style.display = 'block';
+      formStatus.style.background = 'rgba(29, 185, 84, 0.15)';
+      formStatus.style.border = '1px solid rgba(29, 185, 84, 0.4)';
+      formStatus.style.color = '#1db954';
+      formStatus.textContent = 'Message sent successfully!';
+      
+      // Reset form
+      contactForm.reset();
+    } else {
+      throw new Error('Failed to send message');
+    }
+  } catch (error) {
+    // Error
+    formStatus.style.display = 'block';
+    formStatus.style.background = 'rgba(255, 59, 48, 0.15)';
+    formStatus.style.border = '1px solid rgba(255, 59, 48, 0.4)';
+    formStatus.style.color = '#ff3b30';
+    formStatus.textContent = 'Failed to send message. Please try again or email directly.';
+  } finally {
+    // Re-enable submit button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+    
+    // Hide status after 5 seconds
+    setTimeout(() => {
+      formStatus.style.display = 'none';
+    }, 5000);
+  }
+});
+  </script>
+  </body>
+</html>
